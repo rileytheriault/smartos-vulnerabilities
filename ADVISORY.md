@@ -171,7 +171,7 @@ The vulnerabilities found in SmartOS 10.8.8.1, which includes CVE-2026-132183, a
 
 ## Adtran SDG Series
 
-All vulnerabilities found have are patched in the latest SmartOS version, 26.11.4.1. Adtran customers are recommended to update their devices to SmartOS 26.11.4.1 immediately if they have not already done so.
+All vulnerabilities found are patched in the latest SmartOS version, 26.11.4.1. Adtran customers are recommended to update their devices to SmartOS 26.11.4.1 immediately if they have not already done so.
 
 ### Upgrade Instructions
 
