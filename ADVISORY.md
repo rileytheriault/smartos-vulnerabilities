@@ -236,3 +236,71 @@ touch /FLASH/overlay/etc/clish/debug-commands.xml
 ```
 reboot
 ```
+
+# Timeline
+
+### August 20th, 2026
+- 23:14 - I reported CVE-2026-132192 to Adtran's PSIRT.
+
+### August 21st, 2026
+- 06:08 - Adtran's PSIRT acknowledged receipt of my report.
+- 15:32 - I provided additional information regarding CVE-2026-132192.
+- 20:59 - I reported CVE-2026-132152.
+
+### August 22nd, 2026
+- 15:24 - I provided further information regarding CVE-2026-132192.
+- 17:21 - I provided additional information regarding CVE-2026-132152.
+
+### August 24th, 2026
+- 18:58 - I reported CVE-2026-132179.
+
+### August 25th, 2026
+- 06:51 - Adtran's PSIRT acknowledged receipt of my new reports.
+
+### August 26th, 2026
+- 13:11 - I reported CVE-2026-132183 and CVE-2026-132184.
+
+### August 27th, 2026
+- 05:48 - Adtran's PSIRT responded and said "the SmartRG SR905acv running SmartOS v10.8.8.1 reached End-of-Life (EOL) status several years ago. Active software support and maintenance for this platform have been discontinued, and no further firmware updates or security patches will be released for this product line.".
+- 19:55 - I reported CVE-2026-132192, CVE-2026-132152, CVE-2026-132179, CVE-2026-132183 and CVE-2026-132184 to CERT/CC.
+
+### August 28th, 2026
+- CERT/CC report status changed from pending to open.
+
+### Septemebr 29th, 2026
+- CERT/CC case VU#690630 opened.
+
+### October 1st, 2026
+- I expanded the scope of my report to include the SR400ac and SE80ac.
+- I reported CVE-2026-132186, CVE-2026-132187 and CVE-2026-132188.
+
+### October 3rd, 2026
+- Another researcher, Tony Spark (aka daumega), reported CVE-2026-132192 to Adtran's PSIRT.
+
+### October 5th, 2026
+- I expanded the scope of my report to include ths Adtran SDG product line.
+
+### October 7th, 2026
+- I reported CVE-2026-132189 and CVE-2026-132190.
+
+### October 9th, 2026
+- Adtran's PSIRT confirmed the existance of CVE-2026-132192, CVE-2026-132186 and CVE-2026-132187 in latest SmartOS version (26.6.7.1).
+- Adtran's PSIRT reported that CVE-2026-132152 and CVE-2026-132183 are patched in SmartOS 10.8.12.1.
+- Adtran's PSIRT reported that CVE-2026-132189 and CVE-2026-132190 are patched in SmartOS 11.2.x.x.
+- Adtran's PSIRT reported that CVE-2026-132179 and CVE-2026-132184 are patched in SmartOS 12.6.1.1.
+
+### October 10th, 2026
+- I reported that CVE-2026-132152 is unpatched in SmartOS 25.6.5.1.
+- I reported CVE-2026-132191.
+
+### October 15th, 2026
+- Adtran's PSIRT confirmed the existance of CVE-2026-132152 in the latest SmartOS version (26.6.7.1).
+
+### October 22nd, 2026
+- Adtran's PSIRT confirmed the existance of CVE-2026-132191 in the latest SmartOS version (26.6.10.1).
+
+### November 9th, 2026
+- CERT/CC case VU#368168 opened.
+
+### November 10th, 2026
+- Tony Spark added to VU#368168 case.
