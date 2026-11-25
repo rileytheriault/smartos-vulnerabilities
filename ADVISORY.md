@@ -275,7 +275,7 @@ reboot
 - I reported CVE-2026-132186, CVE-2026-132187 and CVE-2026-132188.
 
 ### October 3rd, 2026
-- Another researcher, Tony Spark (aka daumega), reported CVE-2026-132192 to Adtran's PSIRT.
+- Another researcher, Tony Spark (aka daumega), independently reported an instance of CVE-2026-132192 to Adtran's PSIRT.
 
 ### October 5th, 2026
 - I expanded the scope of my report to include ths Adtran SDG product line.
@@ -298,6 +298,7 @@ reboot
 
 ### October 22nd, 2026
 - Adtran's PSIRT confirmed the existance of CVE-2026-132191 in the latest SmartOS version (26.6.10.1).
+- Adtran's PSIRT informed me that another researcher reported an instance of CVE-2026-132192 to them.
 
 ### November 9th, 2026
 - CERT/CC case VU#368168 opened.
