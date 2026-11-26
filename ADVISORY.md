@@ -237,6 +237,15 @@ touch /FLASH/overlay/etc/clish/debug-commands.xml
 reboot
 ```
 
+
+To undo these changes, you can delete the folders and empty files with these commands.
+
+```
+rm -rf /FLASH/overlay/usr
+rm -rf /FLASH/overlay/www
+rm -rf /FLASH/overlay/etc
+```
+
 # Timeline
 
 ### August 20th, 2026
