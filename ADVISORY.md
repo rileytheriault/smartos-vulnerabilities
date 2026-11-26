@@ -72,7 +72,7 @@ CVSS 3.1 Metrics: AV:A/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H
 
 ## CVE-2026-132189
 
-In SmartOS 10.8.12.1, an attacker on an adjacent network can SSH into a clish interface using the admin, support or ISP subscriber accounts where the `tcl` command runs arbitrary commands as root.
+In SmartOS 10.8.12.1 and prior versions, an attacker on an adjacent network can SSH into a clish interface using the admin, support or ISP subscriber accounts where the `tcl` command runs arbitrary commands as root.
 
 CVSS 3.1 Score: 7.8
 
@@ -80,7 +80,7 @@ CVSS 3.1 Metrics: AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H
 
 ## CVE-2026-132190
 
-In SmartOS 10.8.12.1, an attacker on adjacent network can SSH into a clish interface using the admin, support or ISP subscriber accounts where the `show config` command is vulnerable to path traversal and allows them to arbitrarily read files on the device.
+In SmartOS 10.8.12.1 and prior versions, an attacker on adjacent network can SSH into a clish interface using the admin, support or ISP subscriber accounts where the `show config` command is vulnerable to path traversal and allows them to arbitrarily read files on the device.
 
 CVSS 3.1 Score: 5.5
 
@@ -88,7 +88,7 @@ CVSS 3.1 Metrics: AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N
 
 ## CVE-2026-132191
 
-In SmartOS 26.6.7.1, a weak, hard-coded key is used to encrypt/decrypt firmware images and CDTs. Additionally, only a single round of MD5 is used for the key derivation function, making it extremely vulnerable to offline dictionary attacks.
+In SmartOS 26.6.10.1 and prior versions, a weak, hard-coded key is used to encrypt/decrypt firmware images and CDTs. Additionally, only a single round of MD5 is used for the key derivation function, making it extremely vulnerable to offline dictionary attacks.
 
 CVSS 3.1 Score: 7.5
 
@@ -284,7 +284,7 @@ reboot
 - I reported CVE-2026-132189 and CVE-2026-132190.
 
 ### October 9th, 2026
-- Adtran's PSIRT confirmed the existance of CVE-2026-132192, CVE-2026-132186 and CVE-2026-132187 in latest SmartOS version (26.6.7.1).
+- Adtran's PSIRT confirmed the existance of CVE-2026-132192, CVE-2026-132186 and CVE-2026-132187 in the latest SmartOS version (26.6.7.1).
 - Adtran's PSIRT reported that CVE-2026-132152 and CVE-2026-132183 are patched in SmartOS 10.8.12.1.
 - Adtran's PSIRT reported that CVE-2026-132189 and CVE-2026-132190 are patched in SmartOS 11.2.x.x.
 - Adtran's PSIRT reported that CVE-2026-132179 and CVE-2026-132184 are patched in SmartOS 12.6.1.1.
