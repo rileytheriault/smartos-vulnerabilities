@@ -48,7 +48,7 @@ CVSS 3.1 Metrics: AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N
 
 ## CVE-2026-132186
 
-In SmartOS 26.6.7.1 and prior versions, an unauthenticated attacker can rapidly call the list JSON-RPC method without reading responses, causing a DoS via memory exhaustion by orangerpcd. The cause of this vulnerabilitity is the JSON-RPC over websocket server, orangerpcd, not tracking and limiting the size of the server's RX queue and client's TX queue, allowing them to grow without bounds when requests are sent faster than the server can process them.
+In SmartOS 26.6.10.1 and prior versions, an unauthenticated attacker can rapidly call the list JSON-RPC method without reading responses, causing a DoS via memory exhaustion by orangerpcd. The cause of this vulnerabilitity is the JSON-RPC over websocket server, orangerpcd, not tracking and limiting the size of the server's RX queue and client's TX queue, allowing them to grow without bounds when requests are sent faster than the server can process them.
 
 CVSS 3.1 Score: 7.5
 
@@ -56,7 +56,7 @@ CVSS 3.1 Metrics: AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
 
 ## CVE-2026-132187
 
-In SmartOS 26.6.7.1 and prior versions, an unauthenticated attacker can poll the /cgi-bin/wifi-quickstart-complete endpoint multiple times in rapid succession, which brings down the wireless interface until a manual reboot is performed.
+In SmartOS 26.6.10.1 and prior versions, an unauthenticated attacker can poll the /cgi-bin/wifi-quickstart-complete endpoint multiple times in rapid succession, which brings down the wireless interface until a manual reboot is performed.
 
 CVSS 3.1 Score: 7.5
 
@@ -200,7 +200,7 @@ CVE-2026-132188 can be fixed by changing the Wi-Fi password from the default usi
 
 If you have root SSH access on your SmartRG device, you can patch the vulnerabilities by running a few commands to create empty files in the overlay folder on the device's flash storage which overwrite the affected components every time the device boots.
 
-**WARNING: This will entirely disable admin panel functionality, and partially disable clish interface functionality.**
+**WARNING: This will entirely disable admin panel functionality, and clish interface functionality.**
 
 1. Patch CVE-2026-132152, CVE-2026-132192, CVE-2026-132179 and CVE-2026-132186 (disables the admin panel)
 
@@ -222,7 +222,7 @@ touch /FLASH/overlay/www/cgi-bin/juci-download
 touch /FLASH/overlay/www/cgi-bin/wifi-quickstart
 ```
 
-3. Patch CVE-2026-132189 and CVE-2026-132190 (disables some clish interface functionality)
+3. Patch CVE-2026-132189 and CVE-2026-132190 (disables clish interface functionality)
 
 ```
 mkdir /FLASH/overlay/etc
