@@ -164,13 +164,15 @@ I did some more digging and found the patch notes for SmartOS 10.8.8.1 on [commu
 
 I found that SmartOS 11 does NOT support any SmartRG branded devices, and only supports the Adtran SDG product line. The latest SmartOS version for the SmartRG SR905acv, SR400ac, and SE80ac is SmartOS 10.8.12.1.
 
-It seems that the earliest SmartOS 11 version that was fully released is SmartOS 11.2.1.1, with the patch notes for that version being dated May 2022.
+It the earliest SmartOS 11 version that I can find patch notes for is SmartOS 11.2.1.1.
 
-SmartOS 11.2.1.1 introduced support for the following devices:
+SmartOS 11.2.1.1 supports the following devices:
 
 - Adtran SDG 834-5 (FCC ID: HDC17600021F1, Approved: 01/08/2021)
 - Adtran SDG 834-v6 (FCC ID: HDC-17600023F1, Approved: 31/01/2022)
 - Adtran SDG 854-6 / 854-v6 (FCC ID: HDC-649A, Approved: 14/10/2021)
+
+Based off this information, I'm guessing that plans changed, and development of SmartOS 11 for SmartRG devices was canceled so that Adtran could focus on developing their SDG product line.
 
 # Discovery of CVE-2026-132188
 
@@ -223,7 +225,7 @@ On 29/09/2026, VINCE Case VU#690630 was opened with Adtran's PSIRT. On 01/10/202
 
 # Scope expansion to include the Adtran SDG product line
 
-On 02/10/2026, I noticed that the ZDI advisory for CVE-2023-38120 says that it was patched in SmartOS 12.1.3.1. However, as previously noted, I found that SmartOS 11.x and later versions only support the Adtran SDG product line, so I questioned Adtran about this.
+On 02/10/2026, I noticed that the ZDI advisory for CVE-2023-38120 says that it was patched in SmartOS 12.1.3.1. However, as previously noted, I found that SmartOS 11.x and later versions only support the Adtran SDG product line, so I questioned Adtran about this. After reading the press release from earlier, I had assumed that SmartOS 11 was a total rewrite of SmartOS, but I was starting to doubt this.
 
 On 05/10/2026, I discovered CVE-2024-31977, a vulnerability in the ping/traceroute utility from the admin panel, which is identical to CVE-2023-38120. The researcher that discovered CVE-2024-31977 uploaded this PoC GIF to their GitHub:
 
@@ -344,7 +346,7 @@ On 15/10/2026, Adtran reported the following:
 
 # Accidental leak of information regarding CVE-2026-132152 and CVE-2026-132192
 
-On 22/10/2026, I informed Adtran's PSIRT that they seemed to have accidentally included the following information regarding CVE-2026-132152 and CVE-2026-132192 in the publically available SmartOS 26.6.10.1 patch notes:
+On 22/10/2026, I informed Adtran's PSIRT that they seemed to have accidentally included the following information regarding CVE-2026-132152 and CVE-2026-132192 in the publicly available SmartOS 26.6.10.1 patch notes:
 
 ```
 Hardened the login check, the network diagnostic tools and the request handling
@@ -359,6 +361,18 @@ The same day, Adtran apologized for this, removed the SmartOS 26.6.10.1 patch no
 - CVE-2026-132191 exists in the latest SmartOS version (26.6.10.1).
 - Another researcher reported an instance of CVE-2026-132192 to them.
 
+The information that was leaked is only partially accurate, as the patch for CVE-2026-132192 in SmartOS 26.6.10.1 was adding newlines to the regex denylist in `juci.shell()`.
+
+![Patch for CVE-2026-132192 in SmartOS 26.6.10.1](writeup-assets/26.6.10.1-shell-injection-patch.png)
+
+I informed Adtran's PSIRT that the patch that was released was expanding the regex denylist for the third time. I proposed a better solution, adding a proper Lua C functionality interface to orangerpcd. This way, Lua plugins can call linked C functions instead of running shell commands. I also informed them that the author of JUCI, Martin Schröder, abandoned the project several years ago. After this, Adtrans PSIRT informed me that JUCI and orangerpcd will be removed entirely in the next SmartOS release.
+
+I also decided to rewrite orangerpcd to implement a proper Lua C functionality interface and improve the security of it as a personal project. I'm still actively developing and improving it, but it will be available on my GitHub [here](https://github.com/rileytheriault/neo-orangerpcd).
+
 # VINCE case VU#368168 opened
 
 On 09/11/2026, VINCE case VU#368168 was opened, and the other independent researcher, Tony Spark (aka. daumega), was added to it. They reported an OS command injection in the /juci/diagnostics plugin from SmartOS 25.6.5.1 on their Adtran 854-v6 to Adtran's PSIRT on 03/10/2026.
+
+# Conclusion
+
+I think that Adtran's PSIRT did a very good job handling this vulnerability disclosure. They were able to confirm all of the vulnerabilities I reported, and provided me with the exact versions in which vulnerabilities were patched in.
