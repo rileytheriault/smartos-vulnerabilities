@@ -314,3 +314,12 @@ rm -rf /FLASH/overlay/etc
 
 ### November 10th, 2026
 - Tony Spark added to VU#368168 case.
+
+### December 7th, 2026
+- CVE-2026-132192 published.
+
+### December 8th, 2026
+- CVE-2026-132152, CVE-2026-132179, CVE-2026-132183, CVE-2026-132184, CVE-2026-132186, CVE-2026-132187, CVE-2026-132188, CVE-2026-132189, CVE-2026-132190 and CVE-2026-132191 published.
+
+### December 15th, 2026
+- CERT/CC cases VU#690630 and VU#368168 published.
